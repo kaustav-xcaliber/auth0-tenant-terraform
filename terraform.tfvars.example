@@ -1,0 +1,70 @@
+# Copy to terraform.tfvars (git-ignored). Prefer TF_VAR_* env vars for secrets:
+#   export TF_VAR_smtp_pass=... TF_VAR_google_client_secret=...
+#   export TF_VAR_event_stream_token=... TF_VAR_log_stream_authorization=...
+# Provider creds via AUTH0_DOMAIN / AUTH0_CLIENT_ID / AUTH0_CLIENT_SECRET.
+
+environment          = "dev"
+tenant_friendly_name = "Xcaliber Production"
+# support_email      = "support@xcaliberhealth.ai"
+
+# 1. Custom domain
+custom_domain        = "auth.xcaliberhealth.ai"
+verify_custom_domain = false # flip to true after adding the CNAME
+
+# 2. APIs
+apis = {
+  control_plane = {
+    name       = "XCaliber Control Plane API"
+    identifier = "https://xcaliber.health/control-plane/api/root"
+  }
+  data_plane = {
+    name        = "XC Data Plane"
+    identifier  = "https://xcaliberapis.com/data-plane"
+    user_policy = "require_client_grant"
+  }
+  system = {
+    name       = "XC System API" # not in dev yet; rename as needed
+    identifier = "https://xcaliberapis.com/system"
+  }
+}
+
+# 3. SMTP
+smtp_host          = "smtp.sendgrid.net"
+smtp_port          = 587
+smtp_user          = "apikey"
+# smtp_pass        = set via TF_VAR_smtp_pass
+email_from_address = "no-reply@example.com"
+email_from_name    = "XCaliber Health"
+
+# 4. Google
+google_client_id = "1234567890-abc.apps.googleusercontent.com"
+# google_client_secret = set via TF_VAR_google_client_secret
+
+# 5. Universal Login (values from dev-uucbb0xnf8fnvv1g)
+logo_url                          = "https://media.licdn.com/dms/image/v2/D560BAQEp0EpJefHXyw/company-logo_200_200/B56ZqhrPJvHIAI-/0/1763649057877/xcaliber_health_logo?e=2147483647&v=beta&t=WD7xrEtYQ1f4Y3pZWJjIfMFrFunN4HTZOkGE61RaoVQ"
+brand_primary_color               = "#635dff"
+brand_page_background             = "#FFFFFF"
+identifier_first                  = false
+enable_custom_login_page_template = false
+
+# Partials (none in dev yet). File names are under templates/partials/.
+login_partials = {
+  # login_id = {
+  #   prompt           = "login-id"
+  #   screen           = "login-id"
+  #   insertion_points = { form_content_end = "login-id_form_content_end.html" }
+  # }
+}
+
+# 6. Email templates
+email_result_url = "https://app.example.com/login"
+
+# 8. Event stream
+event_stream_endpoint      = "https://hooks.example.com/auth0/events"
+event_stream_token_version = 1
+# event_stream_token       = set via TF_VAR_event_stream_token
+
+# 9. Log stream
+log_stream_endpoint = "https://logs.example.com/auth0"
+log_stream_filters  = [] # e.g. ["auth.login.fail", "auth.signup.fail"]
+# log_stream_authorization = set via TF_VAR_log_stream_authorization  ("Bearer xyz")
