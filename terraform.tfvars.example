@@ -8,7 +8,7 @@ tenant_friendly_name = "Xcaliber Production"
 # support_email      = "support@xcaliberhealth.ai"
 
 # 1. Custom domain
-custom_domain        = "auth.xcaliberhealth.ai"
+# custom_domain      = set via TF_VAR_custom_domain (.env)
 verify_custom_domain = false # flip to true after adding the CNAME
 
 # 2. APIs

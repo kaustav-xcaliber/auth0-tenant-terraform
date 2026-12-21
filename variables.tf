@@ -211,3 +211,15 @@ variable "log_stream_filters" {
   type        = list(string)
   default     = []
 }
+
+variable "enable_smtp" {
+  description = "Manage the custom SMTP provider and the email templates (templates need a provider). Set false to skip both."
+  type        = bool
+  default     = true
+}
+
+variable "enable_google" {
+  description = "Manage the google-oauth2 connection. Set false to leave the tenant's existing one untouched."
+  type        = bool
+  default     = true
+}

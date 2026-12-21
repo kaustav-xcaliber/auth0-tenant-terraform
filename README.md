@@ -41,8 +41,6 @@ changes that tenant.
 ## Custom domain rollout
 1. First apply creates the domain; read `terraform output custom_domain_verification`.
 2. Add that CNAME in DNS.
-3. Set `verify_custom_domain = true` and apply again.
-4. Optional: set `enable_custom_login_page_template = true` (needs a verified domain and a paid plan).
 
 Add `https://<custom_domain>/login/callback` as an authorized redirect URI on the Google OAuth client.
 

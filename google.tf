@@ -11,6 +11,7 @@
 #
 # Which applications may use this connection is left to the operational service.
 resource "auth0_connection" "google" {
+  count    = var.enable_google ? 1 : 0
   name     = "google-oauth2"
   strategy = "google-oauth2"
 

@@ -12,7 +12,7 @@ output "api_audiences" {
 }
 
 output "google_connection_id" {
-  value = auth0_connection.google.id
+  value = one(auth0_connection.google[*].id)
 }
 
 output "event_stream_id" {

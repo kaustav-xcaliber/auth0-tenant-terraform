@@ -1,5 +1,6 @@
 # 3. Custom SMTP provider
 resource "auth0_email_provider" "smtp" {
+  count                = var.enable_smtp ? 1 : 0
   name                 = "smtp"
   enabled              = true
   default_from_address = var.email_from_address
@@ -44,7 +45,7 @@ locals {
 }
 
 resource "auth0_email_template" "this" {
-  for_each = local.email_templates
+  for_each = var.enable_smtp ? local.email_templates : {}
 
   template                = each.key
   enabled                 = true
